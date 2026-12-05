@@ -1,5 +1,6 @@
 using DnsClient;
 using System.Xml;
+using MailKit;
 using MailKit.Net.Smtp;
 using MimeKit;
 using MimeKit.Cryptography;
@@ -12,6 +13,7 @@ namespace TwitchDeveloperAnnouncementEmail
         public static async Task Main(string[] args)
         {
             DotEnv.Load(Path.Combine(Directory.GetCurrentDirectory(), ".env"));
+            CryptographyModule.Initialize();
             using var client = new HttpClient();
             var doc = new XmlDocument();
             doc.LoadXml(await client.GetStringAsync("https://discuss.dev.twitch.com/c/announcements/13.rss").ConfigureAwait(false));
